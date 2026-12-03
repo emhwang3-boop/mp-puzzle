@@ -97,7 +97,7 @@ function bar(){ var b=document.getElementById("pzOff"), show=on()||PEND; documen
   if(!show){ if(b) b.remove(); return; }
   if(!b){ b=document.createElement("div"); b.id="pzOff"; b.setAttribute("role","status"); (document.body||document.documentElement).appendChild(b); }
   if(PEND){ b.className="b"; b.innerHTML='<span>'+esc(L(TX.back))+'</span><button type="button">'+esc(L(TX.goOn))+'</button>'; b.querySelector("button").onclick=switchOn; return; }
-  b.className=""; b.innerHTML='<i aria-hidden="true"><img src="img/pz/offline.webp?v=1203" alt="" draggable="false" style="display:block;width:1.35em;height:1.35em"></i><span>'+esc(L(TX.bar))+'</span>'; }   // 12-02 모든 게임 같은 띠 「인터넷 없이 하는 중 — 연결되면 이어서 기록됩니다」(옛 보라 「연습 판」 띠 없앰)
+  b.className=""; b.innerHTML='<i aria-hidden="true"><img src="img/pz/offline.webp?v=1203" width="20" height="20" alt="" draggable="false" style="display:block;width:1.35em;height:1.35em"></i><span>'+esc(L(TX.bar))+'</span>'; }   // 12-02 모든 게임 같은 띠 「인터넷 없이 하는 중 — 연결되면 이어서 기록됩니다」(옛 보라 「연습 판」 띠 없앰)
 function mark(c){ var p=!!(c&&c._prac&&on()); CURP=p?1:0; bar(); var bx=document.getElementById("evBox"); if(bx){ if(p) bx.setAttribute("data-pzp","1"); else bx.removeAttribute("data-pzp"); }
   if(!c||!c._off||!on()) return; var e=document.getElementById("evBody"); if(!e||e.querySelector(".pzpc")) return;
   var d=document.createElement("div"); d.className="ecard pzpc s"; d.textContent=L(c._prac?TX.prac:TX.sdo);   // 12-02 파란 안내 하나로(옛 보라 「연습 판」 칸 없앰)

@@ -57,7 +57,7 @@ function cam(q,top){ if(!M||!box||!q) return; var W=box.clientWidth, H=box.clien
   z=Math.min(8.5,Math.max(z,zGlobe(Math.min(vw,vh),c[1])));
   try{ M.stop(); }catch(e){}
   M.easeTo({center:c,zoom:z,bearing:0,pitch:0,padding:{top:t,bottom:26,left:8,right:8},duration:1700,essential:true}); }
-function mark(ll){ if(!M) return; var el=document.createElement("div"); el.className="wtx"; el.innerHTML='<img src="img/pz/x.webp?v=1203" alt="" aria-hidden="true" draggable="false" style="display:block;width:26px;height:26px">';   /* 12-03 클레이 X 그림 */ var m=new maplibregl.Marker({element:el,anchor:"center"}).setLngLat([ll.lng,ll.lat]).addTo(M); marks.push(m); if(marks.length>12) try{ marks.shift().remove(); }catch(e){} }   // 틀린 자리 표시
+function mark(ll){ if(!M) return; var el=document.createElement("div"); el.className="wtx"; el.innerHTML='<img src="img/pz/x.webp?v=1203" width="26" height="26" alt="" aria-hidden="true" draggable="false" style="display:block;width:26px;height:26px">';   /* 12-03 클레이 X 그림 */ var m=new maplibregl.Marker({element:el,anchor:"center"}).setLngLat([ll.lng,ll.lat]).addTo(M); marks.push(m); if(marks.length>12) try{ marks.shift().remove(); }catch(e){} }   // 틀린 자리 표시
 function clear(){ marks.forEach(function(m){ try{ m.remove(); }catch(e){} }); marks=[]; rvX(); }
 /* 12-03 정확한 자리 보여 주기 (사장님 — 맞힌 뒤 지도가 정확한 자리로 날아가면 그 자리 표시 바로 옆에 그 명소의 작은 사진 · 힌트를 다 쓰고 못 맞혀 「계속」을 고른 판도 똑같이)
  *  rv = 허브(/npg/wt/ans · /npg/wt/fail skip)가 준 {c:[경도,위도], e:보이는 폭 km, m:문제용 작은 사본} · ph = 먼저 쓸 사진 이름들(정답 사진 → 안 오면 작은 사본) — 이미 있는 사진만, 새로 만들지 않음
