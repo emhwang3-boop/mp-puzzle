@@ -110,11 +110,12 @@ function seen(p,b,j){ if(!j||!j.ok) return; var now=Date.now(), lv;
   if(p==="/npg/sdk/board"&&j.open){ lv=j.lv||1; SON[lv]={day:j.day,puz:j.puz||"",me:j.me?JSON.parse(JSON.stringify(j.me)):null,sk:now-(j.now||now)};
     var c=lj("pz_off_c")||{}; c.sd=c.sd||{}; c.sd[lv]={day:j.day,best:j.me&&j.me.best||0}; c.sdko=j.ko?1:0; lj("pz_off_c",c); setTimeout(autoPack,8000); setTimeout(function(){ sdBank().catch(function(){}); },5000); return; }   // sdko = 한국인 판(허브 k) — 기기 판도 같은 칸 열쇠(mpv_sd2:k…)로 · 문제 은행을 미리 받아 둠(서비스 워커가 없는 아이폰 앱도 열려 있는 동안 끊기면 스도쿠는 됨)
   if(/^\/npg\/sdk\//.test(p)){ lv=b.lv||1; var s=SON[lv]; if(!s) return; var me=s.me||(s.me={});
-    if(p==="/npg/sdk/start"){ me.n=j.n; me.st=j.st; me.done=0; me.pen=0; me.acc=0; me.rs=j.st; me.hc=0; me.rv=[]; me.out=0; s.puz=j.puz||s.puz; s.day=kday(j.now||now); s.sk=now-(j.now||now); }
+    if(p==="/npg/sdk/start"){ me.n=j.n; me.st=j.st; me.done=0; me.pen=0; me.acc=0; me.rs=j.st; me.hc=0; me.rv=[]; me.out=0; me.ms=0; s.puz=j.puz||s.puz; s.day=kday(j.now||now); s.sk=now-(j.now||now); }
     else if(p==="/npg/sdk/hint"){ me.hc=j.hc; me.rv=(me.rv||[]).concat([b.i]); if(j.out) me.done=1; }
     else if(p==="/npg/sdk/check"){ if(j.done) me.done=1; else me.pen=j.pen||0; }
     else if(p==="/npg/sdk/run"){ me.acc=j.acc||0; me.rs=j.rs||0; s.sk=now-(j.now||now); }
     else if(p==="/npg/sdk/restart"){ me.acc=0; me.rs=0; me.pen=0; s.sk=now-(j.now||now); }   // 12-03 새로 시작하기
+    else if(p==="/npg/sdk/miss"){ me.ms=j.ms||0; if(j.out){ me.done=1; me.out=2; } }   // 12-04 실패 수 · 3번째 = 탈락
     return; }
   if(p==="/npg/kb/board"&&j.me){ var c2=lj("pz_off_c")||{}; c2.kb={tu:j.me.tu||1,w:j.me.w||{},max:j.me.max||0}; lj("pz_off_c",c2); }
   if(/^\/npg\/nb\/(board|start|mark)$/.test(p)&&j.me){ var cn=lj("pz_off_c")||{}; cn.nb={tu:j.me.tu||1,w:j.me.w||{},max:j.me.max||0,mxn:j.me.mxn||0,at:now}; lj("pz_off_c",cn); }   // 숫자 빙고 온라인 진행(열린 단계·맞힌 판·만렙) — 끊기면 여기서 이어서
@@ -152,12 +153,12 @@ function skOf(sol){ return sol.split("").map(function(d,i){ return (+d+i*7)%9; }
 var SDR={
  "/npg/sdk/board":function(b){ var now=Date.now(), s=sdSt(), lv=sdLv(b.lv), pd=s.p[lv]||{}, day=s.d, rn=sdRunF(pd);
    var o={ok:true,kind:"sudoku",open:true,day:day,end:kmid(now),max:0,now:now,lv:lv,ch:SD_CH,test:false,ko:!!(lj("pz_off_c")||{}).sdko,live:false,rank:[],rankN:0,play:0,_off:1};
-   o.me={n:pd.n||0,st:pd.st||0,done:pd.done||0,pen:pd.pen||0,el:pd.el||0,acc:rn.acc,rs:rn.rs,best:sdBest(day,lv),agreed:true,grad:0,hc:pd.hc||0,rv:pd.rv||[],out:pd.out?1:0,cu:pd.cu?1:0};
+   o.me={n:pd.n||0,st:pd.st||0,done:pd.done||0,pen:pd.pen||0,el:pd.el||0,acc:rn.acc,rs:rn.rs,best:sdBest(day,lv),agreed:true,grad:0,hc:pd.hc||0,rv:pd.rv||[],out:pd.out?(pd.out===2?2:1):0,cu:pd.cu?1:0,ms:pd.ms||0};
    if(pd.st){ var z=sdZ(day,pd,lv); if(!z){ delete s.p[lv]; lj("pz_off_sd",s); o.me.st=0; o.me.n=0; return o; } o.puz=z.puz; if(!pd.done) o.sk=skOf(z.sol); }
    return o; },
  "/npg/sdk/start":function(b){ var now=Date.now(), s=sdSt(), lv=sdLv(b.lv), pd=s.p[lv]||{n:0};
    if(pd.st&&!pd.done&&!b.force){ var z0=sdZ(s.d,pd,lv); if(z0) return {ok:true,n:pd.n,st:pd.st,now:now,puz:z0.puz}; }
-   pd={n:Math.max(pd.n||0,SD_N0)+1,st:now,done:0,pen:0,el:0,acc:0,rs:now,hc:0,rv:[],out:0,cu:0}; s.p[lv]=pd; lj("pz_off_sd",s); cnt("sd");   // 이 기기 판 = 501번부터 (온라인 판 번호와 겹치지 않게) · 판 수(통계)
+   pd={n:Math.max(pd.n||0,SD_N0)+1,st:now,done:0,pen:0,el:0,acc:0,rs:now,hc:0,rv:[],out:0,cu:0,ms:0}; s.p[lv]=pd; lj("pz_off_sd",s); cnt("sd");   // 이 기기 판 = 501번부터 (온라인 판 번호와 겹치지 않게) · 판 수(통계)
    return {ok:true,n:pd.n,st:pd.st,now:now,puz:sdPuz(s.d,pd.n,lv).puz}; },
  "/npg/sdk/hint":function(b){ var now=Date.now(), s=sdSt(), lv=sdLv(b.lv), pd=s.p[lv]; if(!pd||!pd.st||pd.done) return {ok:false,err:"state"};
    var i=Math.floor(+b.i), z=sdZ(s.d,pd,lv); if(!z||!(i>=0&&i<81)||z.puz[i]!=="0") return {ok:false,err:"bad"};
@@ -168,10 +169,14 @@ var SDR={
  "/npg/sdk/check":function(b){ var now=Date.now(), s=sdSt(), lv=sdLv(b.lv), pd=s.p[lv]; if(!pd||!pd.st||pd.done) return {ok:false,err:"state"};
    var g=String(b.g||""); if(!/^[1-9]{81}$/.test(g)) return {ok:false,err:"bad"};
    var z=sdZ(s.d,pd,lv); if(!z) return {ok:false,err:"state"}; var bad=[]; for(var i=0;i<81;i++) if(g[i]!==z.sol[i]) bad.push(i);
-   if(bad.length){ pd.pen=(pd.pen||0)+SD_PEN; lj("pz_off_sd",s); return {ok:true,done:0,bad:bad,pen:pd.pen}; }
+   if(bad.length){ if(!window.GAMEAPP){ pd.pen=(pd.pen||0)+SD_PEN; lj("pz_off_sd",s); } return {ok:true,done:0,bad:bad,pen:pd.pen||0}; }   // 12-04 게임앱 = 30초 추가 없음
    var rn=sdRunF(pd), b0=sdBest(s.d,lv); pd.done=now; pd.el=rn.acc+(rn.rs?now-rn.rs:0)+(pd.pen||0); pd.acc=pd.el-(pd.pen||0); pd.rs=0; lj("pz_off_sd",s);
    var q=sdQ(); q.push({id:now.toString(36)+Math.random().toString(36).slice(2,7),day:s.d,lv:lv,n:pd.n,g:g,el:pd.el,pen:pd.pen||0,hc:pd.hc||0,rv:pd.rv||[],cu:pd.cu?1:0,st:pd.st,t1:now,bv:SDB.v,ad:pd.ad?1:0,s:0}); lj("pz_off_q",q);   // 보낼 기록
    return {ok:true,done:1,el:pd.el,best:b0&&b0<pd.el?b0:pd.el}; },
+ "/npg/sdk/miss":function(b){ var now=Date.now(), s=sdSt(), lv=sdLv(b.lv), pd=s.p[lv]; if(!pd||!pd.st||pd.done) return {ok:false,err:"state"};   // 12-04 틀린 숫자 = 실패 1번 · 3번째 = 탈락(보낼 기록에 안 넣음 = 순위 없음)
+   var i=Math.floor(+b.i), v=Math.floor(+b.v), z=sdZ(s.d,pd,lv); if(!z||!(i>=0&&i<81)||!(v>=1&&v<=9)||z.puz[i]!=="0"||String(v)===z.sol[i]) return {ok:false,err:"bad"};
+   pd.ms=(pd.ms||0)+1; if(pd.ms>=3){ var rn=sdRunF(pd); pd.done=now; pd.out=2; pd.el=rn.acc+(rn.rs?now-rn.rs:0)+(pd.pen||0); pd.acc=pd.el-(pd.pen||0); pd.rs=0; }
+   lj("pz_off_sd",s); return {ok:true,ms:pd.ms,out:pd.out===2?2:0}; },
  "/npg/sdk/cand":function(b){ var s=sdSt(), lv=sdLv(b.lv), pd=s.p[lv]; if(!pd||!pd.st||pd.done) return {ok:false,err:"state"}; pd.cu=1; lj("pz_off_sd",s); return {ok:true,cu:1}; },   // 12-03 「후보」 켠 판 = −10% (연결되면 허브가 셈)
  "/npg/sdk/run":function(b){ var now=Date.now(), s=sdSt(), lv=sdLv(b.lv), pd=s.p[lv]; if(!pd||!pd.st||pd.done) return {ok:false,err:"state"};
    var rn=sdRunF(pd); pd.acc=rn.acc; pd.rs=rn.rs; if(b.on&&!pd.rs) pd.rs=now; else if(!b.on&&pd.rs){ pd.acc+=now-pd.rs; pd.rs=0; }
@@ -443,15 +448,14 @@ function nbP(){ var c=(lj("pz_off_c")||{}).nb||{}, p=lj("pz_off_nb");   // 온�
   if(!p||((c.at||0)>(p.b||0)&&!pqHas("nb")&&!(p.g&&!p.g.over))) p={tu:c.tu||1,w:c.w||{},max:c.max||0,mxn:c.mxn||0,b:c.at||Date.now(),set:0,n:0,dn:null,g:null};
   return p; }
 function nbV2(g){ return g?{id:g.id,tier:g.tier,day:g.day,idx:g.idx,st:g.st,end:g.end,mk:g.mk||[],sc:g.sc||0,bl:g.bl||0,ok:g.ok||0,bad:g.bad||0,clr:g.clr?1:0,up:g.up||0,mx:g.mx?1:0,over:g.over?1:0}:null; }
-function nbMe2(p,now){ var d=kday(now), bd=p.bd&&p.bd.d===d?p.bd:null; return {agreed:true,g:nbV2(p.g),ru:p.ru&&p.ru>now?p.ru-now:0,set:p.set||0,tu:p.tu||1,w:p.w||{},max:p.max||0,mxn:p.mxn||0,best:bd?bd.sc:0,bt:bd?bd.t:{}}; }
-function nbFin2(p,now){ var g=p.g; if(!g||g.over||now<=g.end+NB_GR) return false; g.over=1; p.le=g.end; if((p.set||0)>=KB_SET){ p.ru=g.end+KB_REST; p.set=0; }
+function nbMe2(p,now){ var d=kday(now), bd=p.bd&&p.bd.d===d?p.bd:null; return {agreed:true,g:nbV2(p.g),ru:0,set:0,tu:p.tu||1,w:p.w||{},max:p.max||0,mxn:p.mxn||0,best:bd?bd.sc:0,bt:bd?bd.t:{}}; }
+function nbFin2(p,now){ var g=p.g; if(!g||g.over||now<=g.end+NB_GR) return false; g.over=1; p.le=g.end; p.ru=0; p.set=0;   // 12-04 빙고 쉬는 시간 없앰
   if((g.mk||[]).length) pqPush({g:"nb",day:g.day,tier:g.tier,idx:g.idx,mk:g.mk,st:g.st,t:g.end}); cnt("kb"); return true; }   // 끝난 판 → 보낼 기록 · 판 수 통계는 빙고 자리(kb)
 var NBR={
  "/npg/nb/board":function(b){ var K=nbK(), now=Date.now(), p=nbP(); if(nbFin2(p,now)) lj("pz_off_nb",p);
    return {ok:true,kind:"nbingo",open:!!K,now:now,day:kday(now),dur:(K&&K.dur)||120000,rest:KB_REST,sets:KB_SET,clr:(K&&K.clr)||NB_CLR0,upn:KB_UPN,rk:{},play:0,me:nbMe2(p,now),_off:1,_prac:1}; },   /* 12-02 숫자 빙고 줄 기준 = NBCORE.clr(허브 NB_CLR 와 같음) */
  "/npg/nb/start":function(b){ var K=nbK(), now=Date.now(), p=nbP(), fin=nbFin2(p,now), g=p.g, sv=function(){ lj("pz_off_nb",p); }; if(!K) return {ok:false,err:"off"};
    if(g&&!g.over) return {ok:true,now:now,me:nbMe2(p,now)};
-   if(p.ru&&now<p.ru){ if(fin) sv(); return {ok:false,err:"rest",wait:p.ru-now,now:now,me:nbMe2(p,now)}; }
    var tier=Math.max(1,Math.min(4,parseInt(b.tier,10)||1)); if(tier>(p.tu||1)){ if(fin) sv(); return {ok:false,err:"lock",now:now,me:nbMe2(p,now)}; }
    var day=kday(now); if(!p.dn||p.dn.d!==day) p.dn={d:day}; if((p.dn[tier]||0)>=NB_OFFMAX){ if(fin) sv(); return {ok:false,err:"many",now:now,me:nbMe2(p,now)}; }
    if(p.le&&now-p.le>=KB_REST) p.set=0; p.dn[tier]=(p.dn[tier]||0)+1;
