@@ -118,17 +118,8 @@ var PAC=178, NOTEPOS=null, NOTEW=0;
 function homeView(){ var ob=document.getElementById("evMode"); TOP=ob?Math.min(H*0.6,ob.getBoundingClientRect().bottom+4):0; sMin=W/360;
   var s0=Math.max(sMin,(H-TOP)/(YB-YT)); V.s=s0; V.x=W/2-wrapX(PAC-LON0)*s0; V.y=TOP-YT*s0; clampV(); placeNote(); draw(); }
 // 지폐 자리 = 이 화면에서 나라·섬나라(동그라미)를 하나도 가리지 않는 바다 중 화면 가운데에 가장 가까운 곳 · 크게(화면 폭 절반, 300px 까지)부터 줄여 가며 찾음 · 못 찾으면 위 창 작은 칸에만
-function placeNote(){ NOTEPOS=null; if(!NOTE||!MD) return; var s=V.s, P=360*s, R=[], asp=(NOTE.ih||1)/(NOTE.iw||2);
-  MD.C.forEach(function(c){ for(var cp=-1;cp<=1;cp++){ c.P.forEach(function(Pp){ var b=Pp.b, x0=V.x+(b[0]+cp*360)*s, x1=V.x+(b[2]+cp*360)*s, y0=V.y+b[1]*s, y1=V.y+b[3]*s; if(x1<0||x0>W||y1<TOP||y0>H) return; R.push([x0-5,y0-5,x1+5,y1+5]); }); }
-    if(c.t){ var q=scr(c.lx,c.ly); R.push([q[0]-9,q[1]-9,q[0]+9,q[1]+9]); } });
-  R.push([W-64,H-130,W,H]);   // ＋－ 단추 자리
-  var cx0=W/2, cy0=(TOP+H)/2;
-  for(var w=Math.min(300,W*0.5); w>=96; w*=0.88){ var h=w*asp+4, best=null, bd=1e9;
-    for(var y=TOP+h/2+8; y<=H-h/2-8; y+=8) for(var x=w/2+8; x<=W-w/2-8; x+=8){ var a0=x-w/2, a1=x+w/2, b0=y-h/2, b1=y+h/2, hitb=false;
-      for(var i=0;i<R.length;i++){ var r=R[i]; if(r[0]<a1&&r[2]>a0&&r[1]<b1&&r[3]>b0){ hitb=true; break; } }
-      if(!hitb){ var d=(x-cx0)*(x-cx0)+(y-cy0)*(y-cy0); if(d<bd){ bd=d; best=[x,y]; } } }
-    if(best){ NOTEPOS={X:(best[0]-V.x)/s,Y:(best[1]-V.y)/s}; NOTEW=Math.round(w); return; } }
-  DOCK=1; }
+function placeNote(){ NOTEPOS=null; if(!NOTE||!MD) return; var s=V.s;   /* 12-05 사장님 「섬을 덮어도 돼 — 원래 크기대로 하고 정중앙에 배치해(곧 힌트 창 안으로 들어가잖아)」 = 지도 칸 정중앙 · 원래 크기 · 섬·나라 피하기 없앰 */
+  NOTEPOS={X:(W/2-V.x)/s,Y:((TOP+H)/2-V.y)/s}; NOTEW=Math.round(Math.min(300,W*0.5)); }
 function clampV(){ var span=(YB-YT)*V.s, avail=H-TOP;
   if(span<=avail) V.y=TOP+(avail-span)/2-YT*V.s; else { var top=YT*V.s+V.y, bot=YB*V.s+V.y; if(top>TOP) V.y-=top-TOP; if(bot<H) V.y+=H-bot; }
   var P=360*V.s; while(V.x-W/2>P/2) V.x-=P; while(W/2-V.x>P/2) V.x+=P; }
@@ -245,7 +236,7 @@ function show(q,fresh){ var K_=k(); Q=q; if(K_.qtSet) K_.qtSet(q);   /* 12-03 �
   if(U){ renderSel(); o.querySelector("#mpOk").onclick=submitSel; }
   o.querySelector("#mpQ").onclick=function(){ K_.modeEnd(); K_.open(); };
   var mrb=o.querySelector("#mpR"); if(mrb) mrb.onclick=function(){ newRound(0); };
-  o.querySelector("#mpHb").onclick=function(){ if(BUSY||K_.zc.on) return; BUSY=1; K_.post("/npg/mp/hint",{sess:K_.sess(),l:lg()}).then(function(j){ BUSY=0; if(!j||!j.ok){ K_.modeEnd(); K_.open(); return; } var q2=j.q||{}; if(q2.done){ K_.modeEnd(); K_.open(); return; } K_.fxSnd("hint"); show(q2); }).catch(function(){ BUSY=0; msg(L(K_.T.err)); }); };
+  o.querySelector("#mpHb").onclick=function(){ if(BUSY||K_.zc.on) return; dock(); BUSY=1;   /* 12-05 사장님 「가로 고쳐」 — 힌트를 보면 큰 지폐는 위 창 작은 지폐로(힌트로 창이 커져 큰 지폐가 가려지던 것) */ K_.post("/npg/mp/hint",{sess:K_.sess(),l:lg()}).then(function(j){ BUSY=0; if(!j||!j.ok){ K_.modeEnd(); K_.open(); return; } var q2=j.q||{}; if(q2.done){ K_.modeEnd(); K_.open(); return; } K_.fxSnd("hint"); show(q2); }).catch(function(){ BUSY=0; msg(L(K_.T.err)); }); };
   setTimeout(function(){ if(box){ if(fresh){ homeView(); return; } var ob=document.getElementById("evMode"); var t2=ob?Math.min(H*0.6,ob.getBoundingClientRect().bottom+4):0; if(Math.abs(t2-TOP)>2){ TOP=t2; clampV(); } draw(); } },0);   // 새 지폐 = 처음 모습(태평양 가운데·지폐 자리 다시)
   if(q.fail) setTimeout(function(){ if(K_.mode()==="mp"&&Q===q&&!document.getElementById("evSheet")) fail(); },350); }
 function renderSel(){ var el=document.getElementById("mpSel"), b=document.getElementById("mpOk"); if(!Q||Q.k!=="u") return; var ks=Object.keys(SEL), nn=Q.n||0;   // 고른 곳 목록·확인 단추
