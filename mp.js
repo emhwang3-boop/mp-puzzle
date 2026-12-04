@@ -223,7 +223,7 @@ function paintTab(){ var K_=k(), e=document.getElementById("evBody"), MP=K_.cur(
   e.innerHTML=h; K_.wire(e);
   [].forEach.call(e.querySelectorAll("[data-mp]"),function(b){ b.onclick=function(){ if(b.dataset.mp==="go") start(b); else newRound(1); }; }); }
 function start(b){ var K_=k(); if(b) b.disabled=true;
-  K_.post("/npg/mp/start",{sess:K_.sess(),l:lg()}).then(function(j){ if(!j||!j.ok){ alert(L(K_.T.err)); if(b) b.disabled=false; return; } var q=j.q||{};
+  K_.post("/npg/mp/start",{sess:K_.sess(),l:lg(),go:1}).then(function(j){ if(!j||!j.ok){ alert(L(K_.T.err)); if(b) b.disabled=false; return; } var q=j.q||{};
     if(q.done){ K_.load(); return; }
     K_.close(); K_.setMode("mp"); Q=q; K_.modeBar('<div style="font-weight:800">'+esc(L(S.load))+'</div>');
     mapShow(tap).then(function(){ if(K_.mode()!=="mp") return; show(Q,1); }).catch(function(){ K_.modeEnd(); alert(L(S.nomap)); K_.open(); }); })
