@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* 게임앱 독립 사이트 (mk_puzzle.py 가 넣음) — PZB = 이 사이트 주소(자기 js·아이콘), 그림·자료는 아래 <base> 로 투어앱 주소에서 */window.PZB=location.href.replace(/[?#].*$/,"").replace(/[^\/]*$/,"");window.GAMEAPP=1;window.PZ_APP=1;window.PZ_SHARE="https://puzzle.moneypuzzle.co.kr/";document.documentElement.classList.add("gm","gm0");setTimeout(function(){ document.documentElement.classList.remove("gm0"); },6000);document.write('<link rel="manifest" href="'+PZB+'manifest.webmanifest"><link rel="icon" href="'+PZB+'icon-192.png"><link rel="apple-touch-icon" href="'+PZB+'icon-192.png">');window.PZOFFC={"sd":"off_sd.json?v=40e6da8bbc","off":"off.js?v=228bf8335e","wtjs":"wt.js?v=1203h","mpjs":"mp.js?v=1204w","wtbd":"wt_borders.json?v=1203f","mpmap":"mp_map.json?v=1203f","gibs":"https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg","ml":"https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.0/"};document.write('<script src="'+PZB+'off.js?v=228bf8335e"><\/script>');window.PZSND={"sv":"bad89eb033","vv":{"ko":"7569a690c7","en":"5ffb79e4b2","ja":"9d524d80cf","zhs":"63cf1a4cc3","zht":"4250795457","es":"7281bcdfaf","fr":"9af76b7490","de":"5506e0b9c3"},"k":["bad","big","call","cdbeep","cdgo","chance","coin","digit","end","erase","hint","line","maptap","max","memo","money","note","ok","out","select","stamp","tap","tick","tier","timeup","unit","zoom"]};window.PZFDV="7cb4081708";</script>
+<script>/* 12-04 밤 첫 실행 빨리 (mk_puzzle fast_start) — 코드 파일을 처음부터 한꺼번에 받기(실행 순서는 아래 document.write 그대로) · 카카오 SDK 는 공유 창 열 때 PZKKL() */(function(){ var u=["geoconsent.js?v=1124gm", "i18n.js?v=1203f", "gu.js?v=1124ev", "lang.js?v=1113ko", "pg.js?v=1203f", "event.js?v=1204zm"]; for(var i=0;i<u.length;i++){ var l=document.createElement("link"); l.rel="preload"; l.as="script"; l.href=PZB+u[i]; document.head.appendChild(l); } })();window.addEventListener("load",function(){ setTimeout(function(){ var m=document.getElementById("mapimg"), u=m&&m.getAttribute("data-pzsrc"); if(u&&/^data:/.test(m.getAttribute("src")||"")) m.src=u; },0); });   /* 전국 지도 = 첫 화면 뒤 */window.PZKKL=function(){ if(window.Kakao) return Promise.resolve(); if(!window.PZKKP) window.PZKKP=new Promise(function(ok,no){ var x=document.createElement("script"); x.src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js"; x.onload=function(){ window.Kakao?ok():no(); }; x.onerror=function(){ window.PZKKP=null; no(); }; document.head.appendChild(x); }); return window.PZKKP; };</script>
 <base href="https://navi.moneypuzzle.co.kr/">
 <meta name="description" content="빙고 · 스도쿠 · 한국 보물상자 · 세계 보물상자 · 머니퍼즐 — 매일 새 판, 무료. Bingo · Sudoku · Korea Treasure Box · World Treasure Box · Money Puzzle — new puzzles every day, free.">
 <meta name="theme-color" content="#3F51B5">
@@ -271,7 +272,7 @@ html.mpc-lock #treasIsle{visibility:hidden}
   <div id="vbar" hidden><button type="button" id="vback" hidden>←</button><div id="vttl" hidden></div><button type="button" id="vdet" hidden>자세히</button></div>
   <!-- 🎪 이번 주 행사·체험 (사장님 2026-10-24) — 한국관광공사 TourAPI, 허브 /nevents. ★ 리뷰용 초안 블록: 칩 아래·지도 위. 통째로 떼거나 옮기기 쉽게 한 곳에 모았다(아래 nev 스크립트와 짝). 비면 숨김 -->
   <div id="nevSec" hidden style="margin:14px 0 0"><div class="item phExp" style="margin:0"><div class="t" id="nevTtl"></div><div id="nevList"></div></div></div>
-  <div class="map onkr" id="map"><div id="mz"><img src="img/maps/kr.jpg?h=8850c5bc" alt="대한민국 관광 지도" id="mapimg"><svg id="dl" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg><div id="lod"></div><div id="treasIsle" role="button" tabindex="0" aria-label="Replay intro" style="left:85%;top:51%;transform:translate(-50%,-50%)"><img src="img/treasure_island.png?v=1024ti" alt=""></div></div><a id="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" hidden>© OpenStreetMap</a><div id="nmapw" hidden><div id="nmap"></div></div><button type="button" id="zme" aria-label="my location">◎ 현재 위치</button><div class="zb"><button type="button" id="zin" aria-label="zoom in">＋</button><button type="button" id="zout" aria-label="zoom out">－</button><button type="button" id="zrs" aria-label="reset">⟲</button></div></div>
+  <div class="map onkr" id="map"><div id="mz"><img fetchpriority="low" data-pzsrc="img/maps/kr.jpg?h=8850c5bc" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="대한민국 관광 지도" id="mapimg"><svg id="dl" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg><div id="lod"></div><div id="treasIsle" role="button" tabindex="0" aria-label="Replay intro" style="left:85%;top:51%;transform:translate(-50%,-50%)"><img loading="lazy" fetchpriority="low" src="img/treasure_island.png?v=1024ti" alt=""></div></div><a id="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" hidden>© OpenStreetMap</a><div id="nmapw" hidden><div id="nmap"></div></div><button type="button" id="zme" aria-label="my location">◎ 현재 위치</button><div class="zb"><button type="button" id="zin" aria-label="zoom in">＋</button><button type="button" id="zout" aria-label="zoom out">－</button><button type="button" id="zrs" aria-label="reset">⟲</button></div></div>
   <div id="infob">
   <div id="infot">안내</div>
   <div id="infoboard"><div class="pl" id="pl0"></div><div class="pl" id="pl1"></div><div class="pl" id="pl2"></div><button type="button" id="infomore" hidden aria-label="more">⋮</button></div>
@@ -304,7 +305,7 @@ html.mpc-lock #treasIsle{visibility:hidden}
 <div id="shBox" hidden style="position:fixed;inset:0;z-index:1030;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box" onclick="if(event.target===this)this.hidden=true">
   <div style="background:var(--card);width:100%;max-width:520px;border-radius:18px;padding:16px 14px 24px;max-height:85vh;overflow:auto" id="shIn"></div>
 </div>
-<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js"></script>
+
 <script>document.write('<script src="'+PZB+'geoconsent.js?v=1124gm"><\/script>')</script>
 <script>document.write('<script src="'+PZB+'i18n.js?v=1203f"><\/script>')</script>
 <script>
@@ -737,9 +738,9 @@ function shOwnerFix0(p, appName, tok, o){   // o={url,txt,desc} = 앱 대신 그
     else if(shHas(lab,"밴드","BAND")) href="https://band.us/plugin/share?body="+encodeURIComponent(txt+"\n"+url+itx)+"&route="+encodeURIComponent(url);
     else if(/WhatsApp/.test(lab)) href="https://api.whatsapp.com/send?text="+encodeURIComponent(txt+" "+url+itx);
     else if(shHas(lab,"메일","Email")) href=shPC()?"https://mail.google.com/mail/?view=cm&fs=1&su="+encodeURIComponent(txt)+"&body="+encodeURIComponent(url+itx):"mailto:?subject="+encodeURIComponent(txt)+"&body="+encodeURIComponent(url+itx);   /* 11-09 PC 는 mailto 가 먹통 → 지메일 작성(새 탭) · 폰은 메일 앱 그대로 */
-    if(shHas(lab,"카카오톡","KakaoTalk")&&window.Kakao){   // 카카오 SDK — PC 에서도 카카오톡 「친구에게 보내기」 (2026-10-13)
+    if(shHas(lab,"카카오톡","KakaoTalk")){ try{ PZKKL().catch(function(){}); }catch(e){}   /* 12-04 밤 공유 창 열 때 카카오 SDK 받기 */   // 카카오 SDK — PC 에서도 카카오톡 「친구에게 보내기」 (2026-10-13)
       b.classList.remove("sht");
-      b.onclick=function(){ var m=p.querySelector(".shmsg"), ku=url;
+      b.onclick=function(){ var m=p.querySelector(".shmsg"), ku=url; if(!window.Kakao){ if(m) m.textContent=L6(SM.kc); PZKKL().then(function(){ b.onclick(); },function(){ try{ navigator.clipboard.writeText(url); }catch(x){} if(m) m.textContent=L6(SM.kna)+url; }); return; }
         try{ if(!window.Kakao.isInitialized()) window.Kakao.init("aaed7115a187389600f9069c8ff3b6a4"); if(m) m.textContent=L6(SM.kc);
           window.Kakao.Share.sendDefault({objectType:"feed",content:{title:txt,description:o&&o.desc?o.desc:({ko:"한국 여행 지도 · 6개 언어",en:"Korea travel map in 6 languages",ja:"韓国旅行マップ・6言語",zhs:"韩国旅行地图 · 6种语言",zht:"韓國旅行地圖 · 6種語言",es:"Mapa de viajes de Corea en 6 idiomas"})[LANG]||"Korea travel map in 6 languages",imageUrl:(o&&o.img)||"https://navi.moneypuzzle.co.kr/img/maps/kr.jpg?h=8850c5bc",imageWidth:(o&&o.img)?1200:800,imageHeight:(o&&o.img)?630:800,link:{webUrl:ku,mobileWebUrl:ku}},buttons:o?[{title:L6(SM.ko1),link:{webUrl:ku,mobileWebUrl:ku}}]:[{title:L6(SM.ko1),link:{webUrl:ku,mobileWebUrl:ku}},{title:ilab,link:{webUrl:iurl,mobileWebUrl:iurl}}]}); }   /* 11-05 사장님 「그림카드로, 전국지도가 나오는 걸로」 — 글자 카드(text)→그림 카드(feed) */
         catch(e){ try{ navigator.clipboard.writeText(url); }catch(x){} if(m) m.textContent=L6(SM.kna)+url; } };
@@ -1022,7 +1023,7 @@ function nmMe(){ if(!_nm||!window.naver||!naver.maps) return; if(!ME.pos){ if(_n
     if(_nmMe) _nmMe.setIcon(ic); else { _nmMe=new naver.maps.Marker({position:ll,map:_nm,icon:ic,zIndex:200,clickable:true}); naver.maps.Event.addListener(_nmMe,"click",function(){ meTap(); }); }   /* 자세한 지도 「나」 누르기 = 내 자리로 (사장님 10-20, 현재 위치 단추 대신) */ _nmMeP=src; }
   if(!_nm._meIdle){ _nm._meIdle=1; naver.maps.Event.addListener(_nm,"idle",function(){ try{ meEdge(); }catch(e){} }); }
   _nmMe.setPosition(ll); if(_nmMe.getMap()!==_nm) _nmMe.setMap(_nm); }
-var ROOT_IMG=document.getElementById("mapimg").getAttribute("src");
+var ROOT_IMG=document.getElementById("mapimg").getAttribute("data-pzsrc")||document.getElementById("mapimg").getAttribute("src");
 function viewSet(v){ clearTimeout(window._scT); try{ spinClear(); }catch(e){} VIEW=v; document.getElementById("map").classList.toggle("onkr",!CITY[v]); if(CITY[v]) mapLoad(v).catch(function(){}); detSet(false); document.getElementById("vdet").hidden=!CITY[v]; document.getElementById("vbar").hidden=!CITY[v]; var c=CITY[v]; document.getElementById("mapimg").src=c?c.img:ROOT_IMG;
   document.getElementById("vback").hidden=!c; var tt=document.getElementById("vttl"); tt.hidden=!c; if(c) tt.textContent=LN(c);
   var vb=document.getElementById("vback"); vb.textContent="←"; vb.title=vb.ariaLabel=c&&c.parent!=="kr"?T(CITY[c.parent].ko+"로",LN(CITY[c.parent])):T("전국 지도로","Korea map");
@@ -1739,7 +1740,7 @@ Promise.all([jget("regions.json"),jget("info.json"),mapLoad(NAVI_ROOT)]).then(fu
 <script>document.write('<script src="'+PZB+'pg.js?v=1203f"><\/script>')</script>
 
 
-<script>document.write('<script src="'+PZB+'event.js?v=1204zl"><\/script>')</script>
+<script>document.write('<script src="'+PZB+'event.js?v=1204zm"><\/script>')</script>
 
 
 
