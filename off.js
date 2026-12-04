@@ -532,6 +532,12 @@ function menuWire(){ paintMenu(); }
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener("load",function(){ try{ navigator.serviceWorker.register(PZB+"sw.js",{scope:PZB,updateViaCache:"none"}).catch(function(){}); }catch(e){} });
 if(navigator.onLine===false){ OFF=1; }
 document.addEventListener("DOMContentLoaded",function(){ bar(); if(!on()) setTimeout(function(){ Promise.all([sync(),syncProg()]).then(function(a){ var K=evk(); if(K&&K.toast&&(a[0]||a[1])) K.toast(a[0]?L(TX.sent).replace("{n}",a[0]):L(TX.sentP),"#1d7a35"); if(a[1]&&K&&document.getElementById("evBox")&&!(K.mode&&K.mode())) try{ K.load(); }catch(e){} }); statSync(); },4000); });   // 온라인으로 열면 남은 기록(스도쿠·보물상자·세계 보물상자·머니퍼즐)·방문·판 수를 보냄
-window.PZOFF={on:on,post:post,seen:seen,fail:fail,mark:mark,tag:tag,rankH:rankH,menuH:menuH,menuWire:menuWire,pack:pack,sync:sync,visit:visit,statSync:statSync,syncProg:syncProg,nbRec:nbRec,
+function reset(g){   /* 12-04 「이 게임 기록 초기화」 — 이 게임의 기기 진행·보낼 기록 지움(쉬는 시간·하루 기록은 그대로) */
+  try{ lj("pz_off_pq",pqAll().filter(function(e){ return e.g!==g; })); }catch(e){}
+  try{ var o=lj("pz_off_on")||{}; if(o[g]){ delete o[g]; lj("pz_off_on",o); } }catch(e){}
+  if(g==="th"||g==="wt"||g==="mp") lj("pz_off_"+g,null);
+  if(g==="sd"){ lj("pz_off_q",null); var s=lj("pz_off_sd"); if(s&&s.p){ for(var l in s.p){ var pd=s.p[l]; if(pd&&pd.st&&!pd.done){ pd.st=0; pd.el=0; pd.hc=0; pd.rv=[]; pd.cu=0; pd.pen=0; } } lj("pz_off_sd",s); } }
+  if(g==="nb"){ var p=lj("pz_off_nb"); if(p){ p.tu=1; p.w={}; p.max=0; p.mxn=0; lj("pz_off_nb",p); } var c=lj("pz_off_c")||{}; if(c.nb){ c.nb.tu=1; c.nb.w={}; c.nb.max=0; c.nb.mxn=0; lj("pz_off_c",c); } } }
+window.PZOFF={reset:reset,on:on,post:post,seen:seen,fail:fail,mark:mark,tag:tag,rankH:rankH,menuH:menuH,menuWire:menuWire,pack:pack,sync:sync,visit:visit,statSync:statSync,syncProg:syncProg,nbRec:nbRec,
   _t:{sdPuz:function(d,n,l){ return sdBank().then(function(){ return sdPuz(d,n,l); }); },kday:kday,zLad:zLad,wtHit:wtHit,wtCam:wtCam,urlsOf:urlsOf,wtCc:wtCc,wtCcPrep:wtCcPrep,wtInCc:wtInCc,wtRv:wtRv}};   // _t = 시험용(허브 셈과 같은지 맞춰 보기) · 12-03 나라 안 판정
 })();
