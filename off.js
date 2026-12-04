@@ -114,7 +114,7 @@ function seen(p,b,j){ if(!j||!j.ok) return; var now=Date.now(), lv;
     else if(p==="/npg/sdk/hint"){ me.hc=j.hc; me.rv=(me.rv||[]).concat([b.i]); if(j.out) me.done=1; }
     else if(p==="/npg/sdk/check"){ if(j.done) me.done=1; else me.pen=j.pen||0; }
     else if(p==="/npg/sdk/run"){ me.acc=j.acc||0; me.rs=j.rs||0; s.sk=now-(j.now||now); }
-    else if(p==="/npg/sdk/restart"){ me.acc=0; me.rs=0; me.pen=0; s.sk=now-(j.now||now); }   // 12-03 새로 시작하기
+    else if(p==="/npg/sdk/restart"){ me.acc=0; me.rs=0; me.pen=0; me.hc=0; me.rv=[]; me.ms=0; s.sk=now-(j.now||now); }   // 12-03 새로 시작하기
     else if(p==="/npg/sdk/miss"){ me.ms=j.ms||0; if(j.out){ me.done=1; me.out=2; } }   // 12-04 실패 수 · 3번째 = 탈락
     return; }
   if(p==="/npg/kb/board"&&j.me){ var c2=lj("pz_off_c")||{}; c2.kb={tu:j.me.tu||1,w:j.me.w||{},max:j.me.max||0}; lj("pz_off_c",c2); }
@@ -182,7 +182,7 @@ var SDR={
    var rn=sdRunF(pd); pd.acc=rn.acc; pd.rs=rn.rs; if(b.on&&!pd.rs) pd.rs=now; else if(!b.on&&pd.rs){ pd.acc+=now-pd.rs; pd.rs=0; }
    lj("pz_off_sd",s); return {ok:true,acc:pd.acc,rs:pd.rs,now:now}; },
  "/npg/sdk/restart":function(b){ var now=Date.now(), s=sdSt(), lv=sdLv(b.lv), pd=s.p[lv]; if(!pd||!pd.st||pd.done) return {ok:false,err:"state"};   // 12-03 새로 시작하기 — 같은 판 시간 0부터 · 쓴 찬스(hc·rv) 그대로
-   pd.acc=0; pd.rs=0; pd.pen=0; lj("pz_off_sd",s); return {ok:true,acc:0,rs:0,now:now,hc:pd.hc||0}; }
+   pd.acc=0; pd.rs=0; pd.pen=0; pd.hc=0; pd.rv=[]; pd.ms=0; lj("pz_off_sd",s); return {ok:true,acc:0,rs:0,now:now,hc:0}; }
 };
 var SYNC=null;
 function sync(){ if(SYNC) return SYNC; var q=sdQ(), today=kday(Date.now()), y=kday(Date.now()-86400000);
