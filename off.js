@@ -453,10 +453,10 @@ function nbFin2(p,now){ var g=p.g; if(!g||g.over||now<=g.end+NB_GR) return false
   if((g.mk||[]).length) pqPush({g:"nb",day:g.day,tier:g.tier,idx:g.idx,mk:g.mk,st:g.st,t:g.end}); cnt("kb"); return true; }   // 끝난 판 → 보낼 기록 · 판 수 통계는 빙고 자리(kb)
 var NBR={
  "/npg/nb/board":function(b){ var K=nbK(), now=Date.now(), p=nbP(); if(nbFin2(p,now)) lj("pz_off_nb",p);
-   return {ok:true,kind:"nbingo",open:!!K,now:now,day:kday(now),dur:(K&&K.dur)||120000,rest:KB_REST,sets:KB_SET,clr:(K&&K.clr)||NB_CLR0,upn:KB_UPN,rk:{},play:0,me:nbMe2(p,now),_off:1,_prac:1}; },   /* 12-02 숫자 빙고 줄 기준 = NBCORE.clr(허브 NB_CLR 와 같음) */
+   return {ok:true,kind:"nbingo",open:!!K,now:now,day:kday(now),dur:(K&&K.dur)||120000,rest:KB_REST,sets:KB_SET,clr:(K&&K.clr)||NB_CLR0,upn:KB_UPN,free:1,rk:{},play:0,me:nbMe2(p,now),_off:1,_prac:1}; },   /* 12-02 숫자 빙고 줄 기준 = NBCORE.clr(허브 NB_CLR 와 같음) · 12-06 free:1 = 게임앱은 네 단계 모두 열림(허브 nbBoard 와 같음) */
  "/npg/nb/start":function(b){ var K=nbK(), now=Date.now(), p=nbP(), fin=nbFin2(p,now), g=p.g, sv=function(){ lj("pz_off_nb",p); }; if(!K) return {ok:false,err:"off"};
    if(g&&!g.over) return {ok:true,now:now,me:nbMe2(p,now)};
-   var tier=Math.max(1,Math.min(4,parseInt(b.tier,10)||1)); if(tier>(p.tu||1)){ if(fin) sv(); return {ok:false,err:"lock",now:now,me:nbMe2(p,now)}; }
+   var tier=Math.max(1,Math.min(4,parseInt(b.tier,10)||1));   // 12-06 사장님 — 게임앱은 단계 잠금 없음(옛 「열린 단계까지만」 뺌, 허브 nbAct 와 같음)
    var day=kday(now); if(!p.dn||p.dn.d!==day) p.dn={d:day}; if((p.dn[tier]||0)>=NB_OFFMAX){ if(fin) sv(); return {ok:false,err:"many",now:now,me:nbMe2(p,now)}; }
    if(p.le&&now-p.le>=KB_REST) p.set=0; p.dn[tier]=(p.dn[tier]||0)+1;
    p.ru=0; p.set=(p.set||0)+1; p.n=(p.n||0)+1;
@@ -473,7 +473,8 @@ var NBR={
    if(!e){ g.mk.pop(); lj("pz_off_nb",p); return {ok:true,now:now,r:null,me:me()}; }
    g.sc=R.sc; g.bl=R.bl; g.ok=R.ok; g.bad=R.bad;
    if(!g.clr&&g.bl>=((K&&K.clr)||NB_CLR0)[g.tier]){ g.clr=1; p.w=p.w||{}; p.w[g.tier]=(p.w[g.tier]||0)+1;   // 맞힌 판(줄 기준 NBCORE.clr — 12-02 초급 1·중급 2·고급 5·전문가 10) · 승급 · 만렙(몇 번째 달성은 연결된 뒤 허브가 매김)
-     if(g.tier===(p.tu||1)&&p.w[g.tier]>=KB_UPN[g.tier]){ if(g.tier<4){ p.tu=g.tier+1; g.up=p.tu; } else if(!p.max){ p.max=now; g.mx=1; } } }
+     var tu0=p.tu||1; if(g.tier===tu0&&g.tier<4&&p.w[g.tier]>=KB_UPN[g.tier]) p.tu=g.tier+1;   // 12-06 게임앱 = 승급 알림 없음(g.up 안 줌 · p.tu 는 허브 nbLvUp 처럼 조용히)
+     if(g.tier===4&&p.w[4]>=KB_UPN[4]&&!p.max){ p.max=now; g.mx=1; } }   // 12-06 만렙 = 전문가 맞힌 판 25판(아래 단계 안 거쳐도)
    var d=g.day; if(!p.bd||p.bd.d!==d) p.bd={d:d,sc:0,t:{}}; if(g.sc>(p.bd.t[g.tier]||0)) p.bd.t[g.tier]=g.sc; if(g.sc>p.bd.sc) p.bd.sc=g.sc;
    lj("pz_off_nb",p); return {ok:true,now:now,r:{pt:e[1],nl:e[2]},me:me()}; }
 };
