@@ -602,7 +602,7 @@ function nmL(n){ var m=NMI18N[String(n||"").replace(/\s+/g,"")]; return (m&&m[lg
 function shWho(){ var s=lsess(); if(!s) return Promise.resolve(null); return post("/npg/me",{sess:s}).then(function(j){ return j&&j.ok&&j.me?[nmL(String(j.me.name||"").trim()),String(j.me.email||"").trim()]:null; }).catch(function(){ return null; }); }
 function shDrawG(ln){ var title=ln[0], beat=L(SHX.beat), brand=lg()==="ko"?"머니퍼즐: 월드퀴즈":"Money Puzzle: World Quiz", url="sponsored by viphola.com";   /* 11-24 사장님 「아래 url 주소를 sponsored by viphola.com 으로」 — 그림 안 글씨라 누를 수는 없고, 결과 페이지(허브 /bs/)에 같은 글 링크 */
   var sc=(function(){ try{ var c=cur(), s=c&&!c._off&&c.sc; if(!s||!sess()||!(s.me>0)) return ""; return L(MYR.tot)+" "+kbPts(Math.round(s.me))+(s.my?" · "+L(MYR.rkv).replace("{n}",kbN(s.my)):""); }catch(e){ return ""; } })();   /* 12-08 사장님 「모든 게임에서 결과 공유 카드에 점수가 안 나온다」→「가」 — 게임 이름 아래 「누적 점수 5,045점 · 1위」(화면의 내 기록 칸과 같은 값 · 로그인·점수 있을 때만) */
-  return Promise.all([shImg("img/kr_extra/pz_icon_card.webp?v=1203f"),shWho(),shFonts()]).then(function(a){ var isle=a[0], who=a[1]||["",""], F='"Playfair Display","'+a[2]+'",serif', all=[brand,title,sc,beat,who[0],who[1],url].join(" ");
+  return Promise.all([shImg("img/kr_extra/pz_icon_card.webp?v=1203f"),shWho(),shFonts(),shImg("https://puzzle.moneypuzzle.co.kr/badge_appstore.svg"),shImg("https://puzzle.moneypuzzle.co.kr/badge_gplay.png")]).then(function(a){ var bA=a[3], bG=a[4], isle=a[0], who=a[1]||["",""], F='"Playfair Display","'+a[2]+'",serif', all=[brand,title,sc,beat,who[0],who[1],url].join(" ");
     var fl=(document.fonts&&document.fonts.load)?Promise.all(["600 40px ","700 40px ","900 100px "].map(function(w){ return document.fonts.load(w+F,all).catch(function(){}); })):Promise.resolve();
     return Promise.race([fl,new Promise(function(r){ setTimeout(r,3500); })]).then(function(){
       var S=1080, c=document.createElement("canvas"); c.width=S; c.height=S; var x=c.getContext("2d");
@@ -617,6 +617,8 @@ function shDrawG(ln){ var title=ln[0], beat=L(SHX.beat), brand=lg()==="ko"?"머�
       x.fillStyle="#3F51B5"; fit(beat,936,sc?104:112,"900"); x.fillText(beat,72,Y[2]);
       if(who[0]){ x.fillStyle="#2b2b2b"; fit(who[0],540,50,"600"); x.fillText(who[0],72,Y[3]); }
       if(who[1]){ x.fillStyle="#000"; fit(who[1],540,34,"600"); x.fillText(who[1],72,Y[4]); }
+      if(bA){ x.drawImage(bA,72,836,52*bA.width/bA.height,52); }   /* 12-08 사장님 「공식 배지로 하고 애플과 구글을 두 줄로」 — sponsored 줄 위 왼쪽 · 윗줄 애플(Download on the App Store, developer.apple.com 공식 SVG) · 아랫줄 구글(GET IT ON Google Play, play.google.com 공식 PNG — 둘레 여백 포함이라 안쪽 배지 높이를 애플과 같게) · 원본 앱마켓\공식배지_1208 · 모든 공유에 */
+      if(bG){ var gk=52/167; x.drawImage(bG,72-41*gk,898-41*gk,bG.width*gk,bG.height*gk); }
       x.fillStyle="#000"; fit(url,560,40,"700"); x.fillText(url,72,S-72);
       return c; }); }); }
 // 결과 공유 (사장님 10-27) — 그림을 허브(/bshare)에 올려 링크 하나로: 미리보기에 결과 그림이 뜨고, 그 쪽에 「코리아 빙고 같이 풀어요」·「투어앱 설치」 단추
