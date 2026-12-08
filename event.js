@@ -813,6 +813,8 @@ function nbIvRowH(){ var iv=nbIvMy()||nbIvDef(), t=nbIvTxt(iv); return '<div cla
 function nbIvWire(m){ var r=m.querySelector("#evMenuIv"), v=m.querySelector("#evMenuIvV"), b=m.querySelector("#evMenuIvR"); if(!r) return;
   r.oninput=r.onchange=function(){ var s=+r.value, iv=NB_IV1-s*100, t=nbIvTxt(iv); ls("mpv_nbiv",String(iv)); if(v) v.textContent=t; r.setAttribute("aria-valuetext",t); if(b) b.disabled=false; };
   if(b) b.onclick=function(){ ls("mpv_nbiv",null); var iv=nbIvDef(), t=nbIvTxt(iv); r.value=nbIvPos(iv); if(v) v.textContent=t; r.setAttribute("aria-valuetext",t); b.disabled=true; }; }
+function gmVcRe(){ try{ var J=window.PZ_VC, t=Date.now(); if((J&&J.pf)||(gmVcRe.t&&t-gmVcRe.t<5000)) return; gmVcRe.t=t;   /* 12-08 사장님 「나로 하자」 — 앱을 열 때 방문 수 받기가 한 번 실패하면(인터넷 잠깐 끊김 등) 표가 계속 숨어 있었다 → ☰ 메뉴를 열 때 숫자가 없으면 다시 받아 채움(n=0, 방문으로 안 셈) */
+  fetch(H+"/hc?s=puzzle&n=0&pfs=1",{cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){ if(j&&j.pf){ window.PZ_VC=j; try{ window.dispatchEvent(new Event("pzvc")); }catch(e){} } }).catch(function(){}); }catch(e){} }
 function gmMenuVc(){ var m=document.querySelector("#evMenu .emv"), v=document.getElementById("evVc"); if(!m||!v) return; m.querySelector(".egvc").innerHTML=v.innerHTML; m.style.display=v.innerHTML?"":"none"; }
 function gmMenu(){ var b=box(); if(!b) return; var m=document.getElementById("evMenu"); if(m){ m.remove(); return; } try{ gracFoot(); vcPaint(); }catch(e){}
   m=document.createElement("div"); m.id="evMenu"; m.setAttribute("role","dialog"); m.setAttribute("aria-label",L(GMM.t));
@@ -823,7 +825,7 @@ function gmMenu(){ var b=box(); if(!b) return; var m=document.getElementById("ev
     +nbIvRowH()   // 12-07 빙고 숫자 부르는 속도 (슬라이더)
     +'<a class="emt empv" href="https://navi.moneypuzzle.co.kr/privacy.html?lang='+esc(lg())+'" target="_blank" rel="noopener"><span><b>'+esc(L(GMM.pv))+'</b></span><em aria-hidden="true">›</em></a>'   // 12-06 사장님 「6은 가로 하고」 — 애플 5.1.1: 손님도 앱 안에서 개인정보 처리방침을 볼 수 있게(게임앱 ☰ 메뉴만)
     +'<div class="emg">'+((document.getElementById("evFoot")||{}).innerHTML||"")+'</div><div class="emv"><div class="eghd">'+esc(L(GMM.vc))+'</div><div class="egvc"></div></div>'+(window.PZOFF?PZOFF.menuH():'')+'</div>';   // 12-02 「인터넷 없이 하기」 칸 (게임앱 off.js)
-  b.appendChild(m); gmMenuVc(); if(window.PZOFF) try{ PZOFF.menuWire(m); }catch(e){}
+  b.appendChild(m); gmMenuVc(); gmVcRe(); if(window.PZOFF) try{ PZOFF.menuWire(m); }catch(e){}
   m.onclick=function(e){ if(e.target===m) m.remove(); }; m.querySelector(".emx").onclick=function(){ m.remove(); };
   m.querySelector("#evMenuOn").onchange=function(){ var on=this.checked; ls("pz_foot",on?"1":"0"); b.classList.toggle("gmfo",!on); };
   m.querySelector("#evMenuSnd").onchange=function(){ var on=this.checked; ls("pz_snd",on?"1":"0"); if(!on) pzVoStop(); var sb=document.querySelector('#evBox [data-nb="snd"]'); if(sb){ sb.classList.toggle("off",!on); sb.innerHTML=(GM?pzIc(on?"snd":"snd_off"):(on?'🔊':'🔇'))+' '+esc(L(NBT.snd)); } if(on) pzTick(); };
