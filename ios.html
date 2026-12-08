@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Money Puzzle: World Quiz — App Store</title>
+<meta name="description" content="Guess the country from real banknotes, find 629 famous places on a satellite globe, and play bingo with numbers called aloud in 19 languages.">
+<meta name="apple-itunes-app" content="app-id=6838712690">
+<meta property="og:title" content="Money Puzzle: World Quiz">
+<meta property="og:description" content="World banknotes &amp; globe quiz — free on the App Store">
+<meta property="og:image" content="https://puzzle.moneypuzzle.co.kr/ios_feature.jpg">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<!-- 12-08 사장님 「나로 해」 — 메타 아이폰 광고(트래픽)가 누르면 오는 안내 페이지. 메타는 트래픽 광고에 앱스토어 주소를 직접 못 넣게 해서 이 페이지를 거쳐 「App Store에서 무료로 받기」로 보낸다.
+     주소 /ios.html?lang=en|ko|ja|zhs|zht (없으면 기기 언어) · 글은 앱스토어에 올린 부제·홍보 문구 그대로 · 그림 = 12-03 찰흙 대표 그림 · mk_puzzle.py 가 puzzle_static 에서 사이트로 복사 -->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#FEF9F3;color:#22253a;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Hiragino Sans','PingFang SC','Malgun Gothic',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.w{max-width:560px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));text-align:center}
+.hd{display:flex;align-items:center;gap:14px;text-align:left}
+.ic{width:72px;height:72px;border-radius:17px;box-shadow:0 2px 8px rgba(40,50,120,.18);flex:none}
+.nm{font-size:22px;font-weight:800;line-height:1.25;margin:0}
+.en{font-size:13px;color:#7a7f99;margin:2px 0 0}
+.sb{font-size:19px;font-weight:800;color:#4B5AFD;margin:22px 0 4px;line-height:1.35}
+.art{display:block;width:100%;height:auto;margin:6px 0 4px}
+.pr{font-size:15.5px;line-height:1.6;margin:4px 2px 22px;color:#3a3e55}
+.go{display:block;width:100%;padding:17px 12px;border-radius:16px;background:#4B5AFD;color:#fff;font-size:19px;font-weight:800;text-decoration:none;box-shadow:0 4px 14px rgba(75,90,253,.35)}
+.go:active{transform:translateY(1px);box-shadow:0 2px 8px rgba(75,90,253,.35)}
+.dv{font-size:13px;color:#7a7f99;margin:10px 0 0}
+.wb{display:inline-block;margin-top:22px;font-size:14px;color:#4B5AFD;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="hd"><img class="ic" src="icon-192.png" alt=""><div><p class="nm" id="nm">Money Puzzle: World Quiz</p><p class="en" id="en"></p></div></div>
+  <p class="sb" id="sb">World banknotes &amp; globe quiz</p>
+  <img class="art" src="ios_feature.jpg" width="1200" height="477" alt="">
+  <p class="pr" id="pr">Guess the country from real banknotes, find 629 famous places on a satellite globe, and play bingo with numbers called aloud in 19 languages.</p>
+  <a class="go" id="go" href="https://apps.apple.com/app/id6838712690">Get it free on the App Store</a>
+  <p class="dv">iPhone · iPad</p>
+  <a class="wb" id="wb" href="https://puzzle.moneypuzzle.co.kr/?lang=en">Play on the web</a>
+</div>
+<script>
+(function(){
+  var T={
+    en:{h:"en",nm:"Money Puzzle: World Quiz",sb:"World banknotes & globe quiz",pr:"Guess the country from real banknotes, find 629 famous places on a satellite globe, and play bingo with numbers called aloud in 19 languages.",go:"Get it free on the App Store",wb:"Play on the web"},
+    ko:{h:"ko",nm:"머니퍼즐: 월드퀴즈",sb:"세계 지폐 퀴즈·지구본 보물찾기",pr:"실제 지폐 그림을 보고 발행국을 맞히고, 위성 사진 지구본에서 세계 명소 629곳을 찾아보세요. 빙고 숫자는 19개 언어 목소리로 불러 드립니다.",go:"App Store에서 무료로 받기",wb:"웹에서 바로 하기"},
+    ja:{h:"ja",nm:"マネーパズル：世界クイズ",sb:"世界の紙幣クイズと地球儀の宝探し",pr:"本物の紙幣の画像から発行国を当て、衛星写真の地球儀で世界の名所629か所を探そう。ビンゴの数字は19言語の音声で読み上げます。",go:"App Storeで無料ダウンロード",wb:"ウェブですぐに遊ぶ"},
+    zhs:{h:"zh-Hans",nm:"金钱谜题：世界知识问答",sb:"世界纸币猜国家·地球仪寻宝",pr:"看真实纸币图片猜发行国，在卫星照片地球仪上寻找世界629处名胜。宾果数字用19种语言语音播报。",go:"在 App Store 免费下载",wb:"在网页上直接玩"},
+    zht:{h:"zh-Hant",nm:"金錢謎題：世界知識問答",sb:"世界紙幣猜國家·地球儀尋寶",pr:"看真實紙幣圖片猜發行國，在衛星照片地球儀上尋找世界629處名勝。賓果數字以19種語言語音播報。",go:"在 App Store 免費下載",wb:"在網頁上直接玩"}
+  };
+  var q=(location.search.match(/[?&]lang=([a-zA-Z-]+)/)||[])[1]||"", L=q.toLowerCase();
+  if(!T[L]){ var n=String((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase();
+    L=/^zh-(tw|hk|mo|hant)/.test(n)?"zht":/^zh/.test(n)?"zhs":/^ja/.test(n)?"ja":/^ko/.test(n)?"ko":"en"; }
+  var t=T[L], $=function(i){ return document.getElementById(i); };
+  document.documentElement.lang=t.h; document.title=t.nm+" — App Store";
+  $("nm").textContent=t.nm; $("en").textContent=L==="en"?"":"Money Puzzle: World Quiz";
+  $("sb").textContent=t.sb; $("pr").textContent=t.pr; $("go").textContent=t.go; $("wb").textContent=t.wb;
+  $("wb").href="https://puzzle.moneypuzzle.co.kr/?lang="+L;
+})();
+</script>
+</body>
+</html>
