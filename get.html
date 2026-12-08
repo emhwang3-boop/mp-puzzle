@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Money Puzzle: World Quiz — Download</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon-192.png">
+<!-- 12-08 사장님 「같이 풀어요·앱으로 열기 두 개 다 없애고 다운로드 단추 한 개만 — 앱마켓·구글 플레이로, 무조건 설치하게」
+     카톡 공유 카드의 「앱 다운로드」 단추·그림이 여기로 온다 → 안드로이드 = 구글 플레이(market:// 먼저, 안 되면 웹 플레이), 아이폰·아이패드 = 앱스토어, PC = 두 스토어 단추
+     mk_puzzle.py 가 puzzle_static 에서 사이트로 복사 -->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#FEF9F3;color:#22253a;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Hiragino Sans','PingFang SC','Malgun Gothic',system-ui,sans-serif}
+.w{max-width:480px;margin:0 auto;padding:40px 22px;text-align:center}
+.ic{width:96px;height:96px;border-radius:22px;box-shadow:0 2px 8px rgba(40,50,120,.18)}
+.nm{font-size:22px;font-weight:800;margin:14px 0 26px}
+.go{display:block;width:100%;padding:16px 12px;margin:0 0 12px;border-radius:16px;background:#4B5AFD;color:#fff;font-size:18px;font-weight:800;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="w">
+  <img class="ic" src="icon-192.png" alt="">
+  <p class="nm" id="nm">Money Puzzle: World Quiz</p>
+  <a class="go" id="ios" href="https://apps.apple.com/app/id6838712690">App Store</a>
+  <a class="go" id="and" href="https://play.google.com/store/apps/details?id=kr.co.moneypuzzle.puzzle">Google Play</a>
+</div>
+<script>
+(function(){
+  var PKG="kr.co.moneypuzzle.puzzle", IOS="https://apps.apple.com/app/id6838712690", PLAY="https://play.google.com/store/apps/details?id="+PKG;
+  var u=navigator.userAgent||"", l=(location.search.match(/[?&]lang=([a-z]+)/)||[])[1]||String(navigator.language||"").slice(0,2).toLowerCase();
+  if(l==="ko") document.getElementById("nm").textContent="머니퍼즐: 월드퀴즈";
+  var ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1), and=/Android/i.test(u);
+  if(ios){ location.replace(IOS); return; }
+  if(and){ document.getElementById("ios").style.display="none";
+    var t=setTimeout(function(){ location.replace(PLAY); },1200);   // 플레이 앱이 안 열리면 웹 플레이
+    document.addEventListener("visibilitychange",function(){ if(document.hidden) clearTimeout(t); });
+    location.href="market://details?id="+PKG; }
+})();
+</script>
+</body>
+</html>
